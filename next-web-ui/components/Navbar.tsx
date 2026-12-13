@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const router = useRouter();
-  const { user, logout } = useAuth();
+  const { user, logout, mounted } = useAuth();
 
   return (
     <div style={{ borderBottom: '1px solid #eaeaea', backgroundColor: '#ffffff' }}>
@@ -39,8 +39,9 @@ export default function Navbar() {
           </Group>
 
           {/* Right: Auth Buttons / Profile */}
+          {/* Render nothing until client has mounted to avoid SSR/client hydration mismatch */}
           <Group>
-            {!user ? (
+            {!mounted ? null : !user ? (
               <>
                 <Button variant="default" radius="xl" fw={600} onClick={() => router.push('/login')}>Log in</Button>
                 <Button radius="xl" fw={600} color="darkGreen.9" onClick={() => router.push('/signup')}>Sign up</Button>

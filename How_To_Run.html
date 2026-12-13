@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Local Tourist Day Visit Planner – How to Run</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      padding: 40px;
+      max-width: 860px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      color: #1a5c38;
+      border-bottom: 3px solid #1a5c38;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6c757d;
+      font-size: 14px;
+      margin-top: -20px;
+      margin-bottom: 30px;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-number {
+      background: #1a5c38;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a5c38;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #495057;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .note {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #856404;
+      margin: 10px 0;
+    }
+
+    .tip {
+      background: #d1e7dd;
+      border-left: 4px solid #198754;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #0f5132;
+      margin: 10px 0;
+    }
+
+    code, pre {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .code-block .label {
+      font-size: 11px;
+      color: #89b4fa;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .code-block code {
+      display: block;
+      white-space: pre;
+      line-height: 1.7;
+    }
+
+    .url-badge {
+      display: inline-block;
+      background: #e7f5ec;
+      color: #1a5c38;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-top: 6px;
+      border: 1px solid #b2dfcc;
+    }
+
+    .warning {
+      background: #f8d7da;
+      border-left: 4px solid #dc3545;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #842029;
+      margin: 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    th {
+      background: #1a5c38;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    tr:nth-child(even) td { background: #f8f9fa; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #adb5bd;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #dee2e6;
+    }
+
+    @media print {
+      body { background: white; padding: 20px; }
+      .step { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🗺️ Local Tourist Day Visit Planner</h1>
+  <p class="subtitle">Step-by-Step Guide — How to Run the Project</p>
+
+  <!-- Prerequisites -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">📋</div>
+      <div class="step-title">Before You Start — What You Need to Install</div>
+    </div>
+    <p>Before running the project, make sure these 3 programs are installed on your computer. If not, click the links below to download them.</p>
+    <table>
+      <tr>
+        <th>Program</th>
+        <th>What it is</th>
+        <th>Download from</th>
+      </tr>
+      <tr>
+        <td><strong>Java JDK 17+</strong></td>
+        <td>Runs the backend server</td>
+        <td>https://adoptium.net</td>
+      </tr>
+      <tr>
+        <td><strong>Node.js 18+</strong></td>
+        <td>Runs the frontend website</td>
+        <td>https://nodejs.org</td>
+      </tr>
+      <tr>
+        <td><strong>MySQL 8</strong></td>
+        <td>Stores all data (users, plans)</td>
+        <td>https://dev.mysql.com/downloads</td>
+      </tr>
+    </table>
+    <div class="tip" style="margin-top:12px;">
+      ✅ After installing Java, open a terminal and type <code>java -version</code> — it should show a version number.
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <div class="step-title">Set Up the Database</div>
+    </div>
+    <p>The database is where the system stores all information (users, attractions, plans). You need to create it first before running the project.</p>
+
+    <p><strong>Step 1.1 —</strong> Open MySQL Workbench (or any MySQL tool) and run this command to create the database:</p>
+    <div class="code-block">
+      <div class="label">SQL</div>
+      <code>CREATE DATABASE traveldb;</code>
+    </div>
+
+    <p><strong>Step 1.2 —</strong> Open the file below in a text editor (like Notepad or VS Code):</p>
+    <div class="code-block">
+      <div class="label">File Location</div>
+      <code>v1/src/main/resources/application.properties</code>
+    </div>
+
+    <p><strong>Step 1.3 —</strong> Find this line and replace <code>yourpassword</code> with your real MySQL password:</p>
+    <div class="code-block">
+      <div class="label">application.properties</div>
+      <code>spring.datasource.password=yourpassword</code>
+    </div>
+
+    <div class="note">
+      ⚠️ The database tables (like users, attractions) will be created <strong>automatically</strong> when you run the backend for the first time. You don't need to create them manually.
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div class="step-title">Run the Backend (Spring Boot Server)</div>
+    </div>
+    <p>The backend is the "engine" of the system. It handles all data, logins, and API requests. You must run this first before opening the website.</p>
+
+    <p><strong>Step 2.1 —</strong> Open a Terminal (Command Prompt on Windows) and go to the <code>v1</code> folder:</p>
+    <div class="code-block">
+      <div class="label">Terminal</div>
+      <code>cd v1</code>
+    </div>
+
+    <p><strong>Step 2.2 —</strong> Run the backend server with this command:</p>
+    <div class="code-block">
+      <div class="label">Linux / Mac</div>
+      <code>./mvnw spring-boot:run</code>
+    </div>
+    <div class="code-block">
+      <div class="label">Windows</div>
+      <code>mvnw.cmd spring-boot:run</code>
+    </div>
+
+    <p>Wait 30–60 seconds. When you see <code>Started V1Application</code> in the terminal, it is ready.</p>
+    <span class="url-badge">✅ Backend running at: http://localhost:8080</span>
+
+    <div class="warning" style="margin-top:12px;">
+      🔴 <strong>Keep this terminal open!</strong> Do not close it. If you close it, the backend will stop.
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <div class="step-title">Run the Frontend (Website)</div>
+    </div>
+    <p>The frontend is the actual website that users see and interact with. Open a <strong>new separate terminal window</strong> for this step — do NOT close the backend terminal from Step 2.</p>
+
+    <p><strong>Step 3.1 —</strong> In the new terminal, go to the <code>next-web-ui</code> folder:</p>
+    <div class="code-block">
+      <div class="label">Terminal</div>
+      <code>cd next-web-ui</code>
+    </div>
+
+    <p><strong>Step 3.2 —</strong> Install all required packages (only needed the first time, or after deleting <code>node_modules</code>):</p>
+    <div class="code-block">
+      <div class="label">Terminal</div>
+      <code>npm install</code>
+    </div>
+    <div class="note">⏳ This may take 2–5 minutes. Wait until it finishes before going to the next step.</div>
+
+    <p><strong>Step 3.3 —</strong> Start the website:</p>
+    <div class="code-block">
+      <div class="label">Terminal</div>
+      <code>npm run dev</code>
+    </div>
+
+    <span class="url-badge">✅ Website running at: http://localhost:3000</span>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <div class="step-title">Open the Website</div>
+    </div>
+    <p>Open your web browser (Chrome, Firefox, Edge, etc.) and go to this address:</p>
+    <div class="code-block">
+      <div class="label">Browser Address Bar</div>
+      <code>http://localhost:3000</code>
+    </div>
+    <div class="tip">
+      ✅ You should see the homepage of the Local Tourist Day Visit Planner.
+    </div>
+  </div>
+
+  <!-- Admin -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">★</div>
+      <div class="step-title">Admin Access (Optional)</div>
+    </div>
+    <p>To use the Admin Dashboard (to add/edit attractions), you need an admin account:</p>
+
+    <p><strong>Step 1 —</strong> Register a new account on the website normally.</p>
+    <p><strong>Step 2 —</strong> Open MySQL and run this SQL command (replace the email with the one you used):</p>
+    <div class="code-block">
+      <div class="label">SQL</div>
+      <code>UPDATE users SET role = 'ADMIN' WHERE email = 'your@email.com';</code>
+    </div>
+    <p><strong>Step 3 —</strong> Log out and log back in. Then go to:</p>
+    <div class="code-block">
+      <div class="label">Browser</div>
+      <code>http://localhost:3000/admin/dashboard</code>
+    </div>
+  </div>
+
+  <div class="footer">
+    Local Tourist Day Visit Planner &mdash; University Software Project &mdash; 2026
+  </div>
+
+</body>
+</html>
